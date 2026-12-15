@@ -7,6 +7,8 @@
 
 An open **Agent Skills + MCP Tools** repository for an **All-Topic AI Research, Thesis & Peer-Review Team**—built for **Google Antigravity**, **Claude Code**, **Claude Desktop**, **Cursor**, and any standard MCP client using free public research APIs with **no API keys required**.
 
+> **New to GitHub or coding?** Read the step-by-step beginner guide in simple Bangla: **[সহজ ইউজার গাইড (`USER_GUIDE.md`)](USER_GUIDE.md)**
+
 ## Architecture & Workflow
 
 ```mermaid
