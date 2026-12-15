@@ -20,7 +20,7 @@ jobs:
       - name: Validate all SKILL.md files
         run: python scripts/validate_skills.py
 
-      - name: Install MCP server dependencies
+      - name: Install MCP server and slide dependencies
         run: python -m pip install -r mcp-server/requirements.txt
 
       - name: Verify MCP server loads and registers all 9 tools
@@ -48,4 +48,41 @@ jobs:
           missing = expected - tools
           assert not missing, f"Missing tools: {missing}"
           print(f"Verified {len(tools)} MCP tools: {sorted(tools)}")
+          EOF
+
+      - name: Test audit_paper.py and md_to_pptx.py
+        run: |
+          python - <<'EOF'
+          import subprocess, sys, tempfile
+          from pathlib import Path
+          from pptx import Presentation
+
+          with tempfile.TemporaryDirectory() as td:
+              tmp = Path(td)
+              bib = tmp / "refs.bib"
+              bib.write_text(
+                  "@article{smith2024,\n  author={Smith, A.},\n  title={Test},\n  year={2024}\n}\n",
+                  encoding="utf-8",
+              )
+              good_md = tmp / "good.md"
+              good_md.write_text("# Paper\n\nVerified claim [@smith2024].\n", encoding="utf-8")
+              res_ok = subprocess.run([sys.executable, "scripts/audit_paper.py", str(good_md), "--bib", str(bib)])
+              assert res_ok.returncode == 0, f"Expected exit 0, got {res_ok.returncode}"
+
+              bad_md = tmp / "bad.md"
+              bad_md.write_text("# Paper\n\nBroken [@missing2025] and [INSERT YOUR RESULT].\n", encoding="utf-8")
+              res_fail = subprocess.run([sys.executable, "scripts/audit_paper.py", str(bad_md), "--bib", str(bib)])
+              assert res_fail.returncode == 1, f"Expected exit 1, got {res_fail.returncode}"
+
+              slides_md = tmp / "deck.md"
+              slides_md.write_text(
+                  "# Title Slide\n### Subtitle\n\n> Notes: Intro\n\n---\n\n## Results\n\n- Bullet 1\n\n| A | B |\n|---|---|\n| 1 | 2 |\n",
+                  encoding="utf-8",
+              )
+              out_pptx = tmp / "deck.pptx"
+              res_pptx = subprocess.run([sys.executable, "scripts/md_to_pptx.py", str(slides_md), str(out_pptx)])
+              assert res_pptx.returncode == 0 and out_pptx.exists()
+              prs = Presentation(str(out_pptx))
+              assert len(prs.slides) == 2
+              print("audit_paper.py and md_to_pptx.py self-tests passed!")
           EOF
