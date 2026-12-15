@@ -1,4 +1,4 @@
-# Awesome Research Agent Skills
+# Research Agent Skills (`research-agent-skills`)
 
 An open **Agent Skills + MCP Tools** repository for an **All-Topic AI Research Team** built for **Google Antigravity**, **Claude Code**, **Claude Desktop**, **Cursor**, and any standard MCP client—using free public research APIs with **no API keys required**.
 
