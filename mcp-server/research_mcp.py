@@ -21,7 +21,7 @@ from pypdf import PdfReader
 mcp = FastMCP("research-tools")
 
 HEADERS = {
-    "User-Agent": "awesome-research-agent-skills/1.0 (+https://github.com/awesome-research-agent-skills)"
+    "User-Agent": "research-agent-skills/1.0 (+https://github.com/kmtalha/research-agent-skills)"
 }
 TIMEOUT = 20.0
 ARXIV_NS = {"atom": "http://www.w3.org/2005/Atom"}

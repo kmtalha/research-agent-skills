@@ -1,6 +1,6 @@
 # Awesome Research Agent Skills
 
-An open **Agent Skills + MCP Tools** repository for an **All-Topic AI Research Team** inside **Google Antigravity**—powered by your logged-in Gemini account with **no Gemini API key required**.
+An open **Agent Skills + MCP Tools** repository for an **All-Topic AI Research Team** built for **Google Antigravity**, **Claude Code**, **Claude Desktop**, **Cursor**, and any standard MCP client—using free public research APIs with **no API keys required**.
 
 ## Highlights
 
@@ -14,7 +14,7 @@ An open **Agent Skills + MCP Tools** repository for an **All-Topic AI Research T
 Install the skills into your agent workspace:
 
 ```bash
-npx skills add <your-username>/awesome-research-agent-skills -y
+npx skills add kmtalha/research-agent-skills -y
 ```
 
 Or clone this repository directly and run the 1-command MCP setup below.
@@ -30,7 +30,7 @@ This creates `.venv`, installs `mcp-server/requirements.txt`, and merges the `re
 **Final Step in Google Antigravity:**
 Open **Additional Options (`...`) → MCP Servers → Refresh** to load the 7 `research-tools` tools.
 
-> Need to configure manually? Copy [`mcp-server/mcp_config.example.json`](mcp-server/mcp_config.example.json) and update the absolute paths to your `.venv` Python executable (`.venv/Scripts/python.exe` on Windows or `.venv/bin/python` on macOS/Linux) and `mcp-server/research_mcp.py`.
+> **Using Claude Desktop, Claude Code, Cursor, or another MCP client?** Copy the `research-tools` entry from [`mcp-server/mcp_config.example.json`](mcp-server/mcp_config.example.json) into your client's MCP config file (e.g., `claude_desktop_config.json`, `.cursor/mcp.json`, or `.mcp.json`) and update the absolute paths to your `.venv` Python executable (`.venv/Scripts/python.exe` on Windows or `.venv/bin/python` on macOS/Linux) and `mcp-server/research_mcp.py`.
 
 ## Skills Catalog
 
