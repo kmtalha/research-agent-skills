@@ -1,6 +1,6 @@
 ---
 name: deep-research-loop
-description: Executes the 5-step deep research workflow: query planning in English, parallel MCP source gathering, full-text deep reading, fact-checking, and saving the final Markdown report or paper draft.
+description: "Executes the 5-step deep research workflow: query planning in English, parallel MCP source gathering, full-text deep reading, fact-checking, and saving the final Markdown report or paper draft."
 ---
 
 # Deep Research Loop

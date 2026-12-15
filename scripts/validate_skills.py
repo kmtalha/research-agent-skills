@@ -51,7 +51,13 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str] | None, str | None]:
             current_key = key
             multiline_parts = []
         else:
-            if len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}:
+            is_quoted = len(value) >= 2 and value[0] == value[-1] and value[0] in {"'", '"'}
+            if not is_quoted:
+                if ": " in value or value.endswith(":"):
+                    return None, f"unquoted colon in YAML value for '{key}' (wrap value in double quotes)"
+                if " #" in value:
+                    return None, f"unquoted ' #' comment marker in YAML value for '{key}' (wrap value in double quotes)"
+            else:
                 value = value[1:-1]
             fm[key] = value.strip()
 

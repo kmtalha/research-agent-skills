@@ -1,6 +1,6 @@
 ---
 name: peer-review-critique
-description: Audits a user's research paper or thesis draft like a rigorous journal Reviewer #2, checking claims vs. evidence, methodology, statistical rigor, missing baselines, and live-verified missing citations.
+description: "Audits a user's research paper or thesis draft like a rigorous journal Reviewer #2, checking claims vs. evidence, methodology, statistical rigor, missing baselines, and live-verified missing citations."
 ---
 
 # Peer-Review Critique (Reviewer #2 Mode)
