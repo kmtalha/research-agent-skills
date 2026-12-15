@@ -1,17 +1,17 @@
 ---
 name: research-router
-description: Routes any research query to the matching domain skill, enforces dual-language (Bangla/Banglish/English) search and reporting rules, and chains deep-research-loop and fact-check-report.
+description: Routes any research, thesis/paper writing, or peer-review query to the matching domain and workflow skills while enforcing dual-language (Bangla/Banglish/English) live MCP search rules.
 ---
 
 # Research Router
 
-Orchestrate all-topic live research by pairing one or more domain skills with the core research and verification workflows.
+Orchestrate all-topic live research, academic writing, and peer-review critique by pairing domain skills with the right workflow.
 
 ## 1. Dual-Language Rule (Mandatory)
 
 1. **Detect User Language:** Identify whether the prompt is in **Bangla**, **Banglish** (Bengali written in Latin script), or **English**.
-2. **Search in English:** Always translate non-English concepts into precise **English** keywords before calling scientific, patent, or web MCP tools (`search_arxiv`, `search_semantic_scholar`, `search_pubmed`, `lookup_pubchem`, `web_search`). For regional or local topics, run an additional local-language `web_search`.
-3. **Respond in User Language:** Deliver the final synthesis and saved report in clear **Bangla** for Bangla or Banglish prompts, and in **English** for English prompts. Keep technical terms, equations, and proper nouns accurate (include English terms in parentheses where helpful in Bangla reports).
+2. **Search in English:** Always translate non-English concepts into precise **English** keywords before calling scientific, patent, or web MCP tools (`search_arxiv`, `search_openalex`, `search_semantic_scholar`, `search_pubmed`, `lookup_pubchem`, `get_bibtex`, `web_search`). For regional or local topics, run an additional local-language `web_search`.
+3. **Respond in User Language:** Deliver the final synthesis and saved output in clear **Bangla** for Bangla or Banglish prompts, and in **English** for English prompts (unless the user asks for an English journal/IEEE paper from a Bangla prompt). Keep technical terms, equations, and proper nouns accurate.
 
 ## 2. Domain Routing Table
 
@@ -27,9 +27,14 @@ Orchestrate all-topic live research by pairing one or more domain skills with th
 
 *For interdisciplinary queries, activate up to two domain skills together.*
 
-## 3. Execution Chain
+## 3. Workflow Mode Selection
 
-1. Load the selected domain skill(s) from `skills/domains/<domain>/SKILL.md`.
-2. Execute the 5-step investigation protocol in `skills/workflows/deep-research-loop/SKILL.md`.
-3. Verify every claim and format the final deliverable using `skills/workflows/fact-check-report/SKILL.md`.
-4. Never fabricate citations or rely on memory when live MCP tools can retrieve primary evidence.
+| User Goal | Workflow Chain |
+| :--- | :--- |
+| Deep research, comparison, or literature synthesis | `deep-research-loop` → `fact-check-report` |
+| Thesis chapter, literature review matrix, or IEEE/APA/Springer paper draft | `deep-research-loop` → `academic-paper-writer` |
+| Critique, audit, or improve an existing paper/thesis draft | `peer-review-critique` (with live MCP citation checks) |
+
+## 4. Core Rule
+
+Never fabricate citations, DOIs, or experimental results when live MCP tools can retrieve primary evidence.
