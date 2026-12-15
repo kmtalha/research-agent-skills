@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "research-tools": {
+      "command": "/ABSOLUTE/PATH/TO/awesome-research-agent-skills/.venv/Scripts/python.exe",
+      "args": [
+        "/ABSOLUTE/PATH/TO/awesome-research-agent-skills/mcp-server/research_mcp.py"
+      ]
+    }
+  }
+}
