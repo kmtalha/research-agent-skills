@@ -33,8 +33,9 @@ Ask or infer the target format from the user's prompt (default: **IMRaD / IEEE**
 6. **Limitations, Future Work & Conclusion** — Honest caveats, scope boundaries, and next steps.
 7. **References** — Formatted in the requested style (IEEE numbered `[1]` or APA `(Author, Year)`) with clickable verified URLs/DOIs.
 
-## 4. Saved Deliverables
+## 4. Saved Deliverables & Submission Checklist
 
 * Save the manuscript draft to `reports/<topic_slug>-paper.md`.
 * Save all verified BibTeX entries to `reports/<topic_slug>.bib`.
 * Follow the user's language (English by default for international journals, or Bangla if the user requests a Bangla thesis/article).
+* **Before Journal/Conference Submission:** Include a short reminder for the author to verify every cited link/number, transfer the draft into the target venue's official Word/LaTeX template, and add a brief AI-assistance disclosure statement where required by the publisher (e.g., IEEE, Springer, Elsevier).

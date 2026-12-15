@@ -16,6 +16,7 @@ Follow this 5-step loop for every research or academic writing request routed fr
 
 * Invoke the domain skill's recommended MCP tools (`search_arxiv`, `search_openalex`, `search_semantic_scholar`, `search_pubmed`, `lookup_pubchem`, `web_search`) in parallel across sub-questions.
 * Use `search_openalex` alongside or as a reliable zero-rate-limit complement to `search_semantic_scholar` for DOIs, citation counts, and open-access PDF links.
+* **Multi-Source Fallback:** If a specific paper or title is missing from one database, fall back across `search_openalex` → `search_arxiv` → `search_semantic_scholar` → `search_pubmed` → `web_search`. If the full text is paywalled, ask the user if they have a local PDF to inspect instead of guessing.
 * Aim for diverse, primary sources (papers, official docs, filings, patents, institutional reports) rather than repeating one query.
 
 ## Step 3: Deep-Read Top Sources
