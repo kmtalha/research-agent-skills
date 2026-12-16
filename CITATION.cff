@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+title: "Research Agent Skills: Open-Source Agent Skills and Free MCP Research Server"
+message: "If you use Research Agent Skills in your academic research, thesis workflow, or software project, please cite it using this metadata."
+type: software
+authors:
+  - name: "K M Talha"
+repository-code: "https://github.com/kmtalha/research-agent-skills"
+url: "https://github.com/kmtalha/research-agent-skills"
+license: MIT
+version: "3.0.0"
+date-released: "2026-12-15"
+keywords:
+  - agent-skills
+  - mcp-server
+  - model-context-protocol
+  - ai-research
+  - literature-review
+  - arxiv
+  - openalex
+  - pubmed
+  - pubchem
+  - bibtex
+  - academic-writing
+  - claude-code
+  - cursor
+  - google-antigravity

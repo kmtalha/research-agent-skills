@@ -1,17 +1,42 @@
-# Research Agent Skills (`research-agent-skills`)
+# Research Agent Skills — Free AI Research Agent Skills & MCP Server (`research-agent-skills`)
 
 [![CI](https://github.com/kmtalha/research-agent-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/kmtalha/research-agent-skills/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB.svg)](mcp-server/requirements.txt)
-[![MCP Compatible](https://img.shields.io/badge/MCP-Stdio%20Server-brightgreen.svg)](mcp-server/research_mcp.py)
+[![MCP Compatible](https://img.shields.io/badge/MCP-9%20Free%20Tools-brightgreen.svg)](mcp-server/research_mcp.py)
+[![Skills](https://img.shields.io/badge/Agent%20Skills-14%20Included-blueviolet.svg)](#skills-catalog-14-skills)
 
-An open **Agent Skills + MCP Tools** repository for an **All-Topic AI Research, Thesis, Slides & Peer-Review Team**—built for **Google Antigravity**, **Claude Code**, **Claude Desktop**, **Cursor**, and any standard MCP client using free public research APIs with **no API keys required**.
+**Research Agent Skills** is an open-source **AI Research Agent Skills + Model Context Protocol (MCP) Server** suite for **Google Antigravity**, **Claude Code**, **Claude Desktop**, **Cursor**, and any MCP-compatible AI client. It connects your agent to **9 free live research tools** (`arXiv`, `OpenAlex`, `Semantic Scholar`, `PubMed`, `PubChem`, `DOI BibTeX`, `DuckDuckGo Web & Google Patents`, `HTML Reader`, and `PDF Reader`) with **zero API keys required**—supporting deep literature research, BSc/MSc/PhD thesis proposals, IEEE/APA/Springer academic paper drafting, executable BibTeX citation auditing, editable PowerPoint (`.pptx`) defense slides, and Reviewer #2 manuscript critique in **English, Bangla, and Banglish**.
+
+> **Quick Install:** `npx skills add kmtalha/research-agent-skills -y` · **1-Command MCP Setup:** `python scripts/setup_mcp.py`
+
+## Table of Contents
+
+- [Why Research Agent Skills?](#why-research-agent-skills)
+- [Architecture & Workflow](#architecture--workflow)
+- [Quick Install & 1-Command MCP Setup](#quick-install)
+- [Skills Catalog (14 Skills)](#skills-catalog-14-skills)
+- [9 Free Live MCP Tools](#mcp-tools-mcp-serverresearch_mcppy)
+- [CLI Utilities (Audit, Slides & Validation)](#cli-utilities)
+- [Example Prompts (English & Bangla/Banglish)](#example-prompts)
+- [FAQ](#faq)
+- [Citation & License](#citation--license)
+
+## Why Research Agent Skills?
+
+| Capability | Standard AI Chat | `research-agent-skills` (v3.0) |
+| :--- | :--- | :--- |
+| **Live Literature & Data** | Relies on static training memory | Queries **9 free live APIs** (arXiv, OpenAlex, Semantic Scholar, PubMed, PubChem, Patents, Web, PDFs) |
+| **Citation Integrity** | Prone to hallucinated papers & DOIs | Enforces verified clickable URLs, DOI-resolved `.bib` (`get_bibtex`), and executable `scripts/audit_paper.py` checks |
+| **Academic Deliverables** | Unstructured prose | Thesis proposals, IMRaD/IEEE/APA/PRISMA drafts, results ledgers, Reviewer #2 audits, and editable `.pptx` slides |
+| **API Cost & Setup** | Often requires paid API keys | **100% free public APIs**, zero API keys, 1-command setup for Antigravity, Claude Desktop, and Cursor |
+| **Multilingual Research** | Weaker non-English paper recall | Auto-detects **Bangla / Banglish / English**—searches scientific databases in English and reports in your language |
 
 ## Architecture & Workflow
 
 ```mermaid
 flowchart TD
-    Q["User Prompt / Draft (Bangla · Banglish · English)"] --> R["research-router (Language & Mode Detection)"]
+    Q["User Prompt / Draft (English · Bangla · Banglish)"] --> R["research-router (Language & Mode Detection)"]
     R --> D["7 Domain Specialists (AI/CSE · Physics · Chemistry · Biology · Business · Industrial R&D · General)"]
     D --> L["deep-research-loop (English Search Plan · Parallel Retrieval · Full-Text Read)"]
     L --> M["9 Free Live MCP Tools (arXiv · OpenAlex · Semantic Scholar · PubMed · PubChem · BibTeX · Web/Patents · HTML · PDF)"]
@@ -24,17 +49,9 @@ flowchart TD
     R --> C["peer-review-critique -> Reviewer #2 Audit + Verified Citations"]
 ```
 
-## Highlights
-
-* **All-Topic Research Team:** 6 specialist domain skills (**AI/CSE**, **Physics**, **Chemistry**, **Biology**, **Business**, **Industrial R&D**) plus a universal `general-research` fallback for any other subject (History, Law, Policy, Education, Social Sciences).
-* **Complete Academic Lifecycle:** Deep reports (`fact-check-report`), BSc/MSc/PhD proposals (`research-proposal`), reporting-checklist-bound journal/thesis drafts with results ledgers and DOI-resolved `.bib` (`academic-paper-writer`), editable PowerPoint `.pptx` defense decks (`research-slides`), and Reviewer #2 manuscript audits (`peer-review-critique`).
-* **Executable Citation & Placeholder Auditor (`scripts/audit_paper.py`):** Code-level verification reconciling every in-text citekey (`[@key]`, `\cite{key}`) against `.bib` entries and flagging unresolved `[INSERT YOUR RESULT]` placeholders or empty links.
-* **9 Free Live MCP Tools (Zero API Keys):** `arXiv`, `OpenAlex` (250M+ works), `Semantic Scholar`, `PubMed`, `PubChem`, `DOI BibTeX Resolver`, `DuckDuckGo Web/Patent Search`, `HTML Reader`, and `PDF Reader`.
-* **Dual-Language Intelligence (Auto-Detect):** Understands **Bangla**, **Banglish**, and **English** prompts—translates scientific queries to English for live database search and delivers the final output in your language.
-
 ## Quick Install
 
-Install the skills into your agent workspace:
+Install all 14 Agent Skills into your workspace (works with Antigravity, Claude Code, Cursor, Codex, and Gemini CLI):
 
 ```bash
 npx skills add kmtalha/research-agent-skills -y
@@ -54,9 +71,9 @@ python scripts/setup_mcp.py --client cursor
 python scripts/setup_mcp.py --client all
 ```
 
-This creates `.venv`, installs `mcp-server/requirements.txt`, and merges the `research-tools` server into your chosen client's MCP config file. (Use `--skip-install` to register another client after `.venv` is already built.)
+This creates `.venv`, installs `mcp-server/requirements.txt`, and merges the `research-tools` MCP server into your chosen client's config file. Pass `--skip-install` when registering another client after `.venv` is already built.
 
-**Refresh Your Client:**
+**Activate in Your Client:**
 * **Google Antigravity:** Open **Additional Options (`...`) → MCP Servers → Refresh**.
 * **Claude Desktop:** Restart Claude Desktop.
 * **Cursor:** Open **Settings → MCP → Refresh**.
@@ -68,7 +85,7 @@ This creates `.venv`, installs `mcp-server/requirements.txt`, and merges the `re
 | Layer | Skill | Purpose |
 | :--- | :--- | :--- |
 | Router | `research-router` | Detects language & task mode, routes to domain skills, chains workflows |
-| Domain | `ai-cse-research` | arXiv, Semantic Scholar, GitHub/HF benchmarks & architecture analysis |
+| Domain | `ai-cse-research` | arXiv, OpenAlex, Semantic Scholar, GitHub/HF benchmarks & architecture analysis |
 | Domain | `physics-research` | arXiv, INSPIRE-HEP/NASA ADS, dimensional & numerical verification |
 | Domain | `chemistry-research` | PubChem molecular properties, PubMed literature, reaction & safety checks |
 | Domain | `biology-research` | PubMed, bioRxiv/NCBI/UniProt, study design & evidence appraisal |
@@ -97,7 +114,7 @@ This creates `.venv`, installs `mcp-server/requirements.txt`, and merges the `re
 ## CLI Utilities
 
 ```bash
-# Validate all 14 SKILL.md frontmatter files
+# Validate all 14 SKILL.md YAML frontmatter files
 python scripts/validate_skills.py
 
 # Audit a manuscript or proposal against its BibTeX file
@@ -125,6 +142,23 @@ python scripts/md_to_pptx.py reports/my-slides.md reports/my-slides.pptx
 * **ড্রাফট রিভিউ:** `"Amar thesis-er Introduction ar Methodology draft ta Reviewer #2-er moto review kore weak point ar missing paper gulo dekhiye dao."`
 * **Chemistry / Business:** `"Paracetamol-er formula, mechanism ar liver toxicity PubChem o PubMed theke dao."` · `"বাংলাদেশে ই-কমার্স লজিস্টিকস মার্কেটের সাইজ ও ইউনিট ইকোনমিক্স বিশ্লেষণ করো।"`
 
-## License
+## FAQ
 
-MIT License — see [LICENSE](LICENSE).
+**Does Research Agent Skills require any paid API keys?**  
+No. All 9 MCP tools (`arXiv`, `OpenAlex`, `Semantic Scholar`, `PubMed`, `PubChem`, `doi.org` BibTeX, `DuckDuckGo`, HTML reader, and PDF reader) use free public endpoints with zero API keys required.
+
+**Which AI coding agents and MCP clients are supported?**  
+It works out of the box with **Google Antigravity**, **Claude Code**, **Claude Desktop**, **Cursor**, **Windsurf**, and any standard `stdio` MCP client or Agent Skills-compatible environment.
+
+**How does it prevent hallucinated citations and fake experimental data?**  
+Every factual claim requires a verified URL returned by a live MCP tool, BibTeX entries are resolved directly from real DOIs via `get_bibtex`, missing experimental data is marked `[INSERT YOUR EXPERIMENTAL RESULT HERE]` instead of fabricated, and `scripts/audit_paper.py` reconciles all in-text citekeys against `.bib` files.
+
+**Does it support non-English research queries?**  
+Yes. It automatically detects **Bangla**, **Banglish**, and **English** prompts—translating scientific search queries into English for maximum recall in global databases and delivering the final report in the user's language.
+
+## Citation & License
+
+* **Cite this project:** Use GitHub's **"Cite this repository"** button (powered by [`CITATION.cff`](CITATION.cff)).
+* **Contributing:** See [`CONTRIBUTING.md`](CONTRIBUTING.md).
+* **AI Discovery Manifest:** [`llms.txt`](llms.txt)
+* **License:** MIT License — see [`LICENSE`](LICENSE).
